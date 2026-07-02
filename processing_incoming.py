@@ -12,6 +12,17 @@ def create_embeddings(text_list): # Using Ollama's "bge-m3" model to convert the
     embedding = r.json()['embeddings']
     return embedding
 
+def inference(prompt):
+    r = requests.post("http://localhost:11434/api/generate", json={
+        "model" : "llama3.2",
+        "prompt" : prompt,
+        "stream" : False
+    })
+
+    response = r.json()
+    # print(response)
+    return response
+
 df = joblib.load("embeddings.joblib")
 
 incoming_query = input("Ask the Question: ")
@@ -28,43 +39,23 @@ max_indx = similarities.argsort()[::-1][0:top_results]
 # print(max_indx)
 new_df = df.loc[max_indx]
 
-prompt = f'''
-You are an AI assistant for the Sigma Web Development Course. You are given subtitle chunks retrieved from the course.
-Each chunk contains:
-- Video title
-- Video number
-- Start timestamp (seconds)
-- End timestamp (seconds)
-- Subtitle text
+prompt = f'''You are an AI-powered RAG assistant for the Sigma Web Development Course. Here are video subtitle chunks containing video title, video number, start time in seconds, end time in seconds, the text at that time:
 
-Retrieved Chunks:
-{new_df[["title", "number", "start", "end", "text"]].to_json()}
-
-User Question:
+{new_df[["title", "number", "start", "end", "text"]].to_json(orient="records")}
+---------------------------------
 "{incoming_query}"
-
-Instructions:
-Answer ONLY using the retrieved subtitle chunks.
-
-If the answer exists:
-- Mention the video number and title.
-- Mention the relevant timestamps.
-- Briefly explain what is covered at each timestamp.
-- Guide the user to the most relevant timestamp to start watching.
-- If multiple chunks are relevant, combine them into one answer.
-- Do not invent information that is not present in the subtitles.
-
-If the answer cannot be found in the retrieved chunks:
-- Say that the information is not available in the retrieved course content.
-
-If the user asks something unrelated to this course:
-- Politely say that you can only answer questions related to the Sigma Web Development Course.
-
-Respond in a clear and student-friendly manner.
+User asked this question related to the video chunks, you have to answer in a human way (dont mention the above format, its just for you) where and how much content is taught in which video (in which video and at what timestamp) and guide the user to go to that particular video. If user asks unrelated question, tell him that you can only answer questions related to the course
 '''
 
 with open("prompt.txt", "w") as f:
     f.write(prompt)
+
+
+response = inference(prompt)["response"]
+print(response)
+
+with open("response.txt", "w") as f:
+    f.write(response)
 
 # print(new_df[["number", "title", "text"]])
 
