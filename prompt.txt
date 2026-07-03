@@ -1,6 +1,0 @@
-You are an AI-powered RAG assistant for the Sigma Web Development Course. Here are video subtitle chunks containing video title, video number, start time in seconds, end time in seconds, the text at that time:
-
-[{"title":"SEO and Core Web Vitals in HTML","number":"6","start":580.0,"end":582.0,"text":" Then you will see Meta DESC is coming here."},{"title":"SEO and Core Web Vitals in HTML","number":"6","start":632.0,"end":635.0,"text":" So here you can see that I have put Meta DESC."},{"title":"SEO and Core Web Vitals in HTML","number":"6","start":582.0,"end":583.0,"text":" I will click on Meta DESC."},{"title":"SEO and Core Web Vitals in HTML","number":"6","start":617.0,"end":618.0,"text":" If you have not put Meta DESC."},{"title":"SEO and Core Web Vitals in HTML","number":"6","start":618.0,"end":621.0,"text":" Then Meta DESC can be generated from your content."}]
----------------------------------
-"where is meta desc taught in this course"
-User asked this question related to the video chunks, you have to answer in a human way (dont mention the above format, its just for you) where and how much content is taught in which video (in which video and at what timestamp) and guide the user to go to that particular video. If user asks unrelated question, tell him that you can only answer questions related to the course

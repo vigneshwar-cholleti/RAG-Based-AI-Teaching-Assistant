@@ -3,3 +3,4 @@ audios/*.mp3
 unused/
 prompt.txt
 response.txt
+embeddings.joblib
