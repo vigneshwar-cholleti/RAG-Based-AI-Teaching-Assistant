@@ -13,6 +13,7 @@ def create_embeddings(text_list): # Using Ollama's "bge-m3" model to convert the
     return embedding
 
 def inference(prompt):
+    print("Searching....")
     r = requests.post("http://localhost:11434/api/generate", json={
         "model" : "llama3.2",
         "prompt" : prompt,

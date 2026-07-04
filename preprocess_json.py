@@ -15,12 +15,12 @@ def create_embeddings(text_list): # Using Ollama's "bge-m3" model to convert the
     return embedding
 
 
-jsons = os.listdir("jsons") # List all the jsons
+jsons = os.listdir("newjsons") # List all the jsons
 my_dicts = []
 chunk_id = 0
 
 for json_file in jsons:
-    with open(f"jsons/{json_file}") as f:
+    with open(f"newjsons/{json_file}") as f:
         content = json.load(f)
     print(f"Creating embeddings for {json_file}")
     embeddings = create_embeddings([c["text"] for c in content["chunks"]])
