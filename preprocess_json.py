@@ -30,10 +30,8 @@ for json_file in jsons:
         chunk["embedding"] = embeddings[i]
         chunk_id += 1
         my_dicts.append(chunk)
-    #     if (i==5): # Reading only First 6 chunks for making the process fast while building the project.
-    #         break
-    # break
 
 df = pd.DataFrame.from_records(my_dicts)
+
 # Save the DataFrame 
 joblib.dump(df, "embeddings.joblib")

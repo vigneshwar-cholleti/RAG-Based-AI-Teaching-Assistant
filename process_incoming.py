@@ -21,7 +21,6 @@ def inference(prompt):
     })
 
     response = r.json()
-    # print(response)
     return response
 
 df = joblib.load("embeddings.joblib")
@@ -37,7 +36,6 @@ similarities = cosine_similarity(np.vstack(df["embedding"]), [question_embedding
 
 top_results = 5
 max_indx = similarities.argsort()[::-1][0:top_results]
-# print(max_indx)
 new_df = df.loc[max_indx]
 
 prompt = f'''You are an AI-powered RAG assistant for the Sigma Web Development Course. Here are video subtitle chunks containing video title, video number, start time in seconds, end time in seconds, the text at that time:
@@ -58,7 +56,3 @@ print(response)
 with open("response.txt", "w") as f:
     f.write(response)
 
-# print(new_df[["number", "title", "text"]])
-
-# for index, item in new_df.iterrows():
-#     print(index, item["title"], item["number"], item["text"], item["start"], item["end"])
